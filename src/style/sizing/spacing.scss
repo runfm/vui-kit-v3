@@ -1,0 +1,82 @@
+// styles/_spacing.scss
+
+$space-unit: 0.25rem;
+$space-steps: (0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 16);
+
+@function space($step) {
+  @return $space-unit * $step;
+}
+
+// 1. CSS-переменные
+:root {
+  @each $step in $space-steps {
+    --space-#{$step}: #{space($step)};
+  }
+}
+
+// 2. Хелперы для padding
+@each $step in $space-steps {
+  .p-#{$step} {
+    padding: var(--space-#{$step});
+  }
+  .pt-#{$step} {
+    padding-top: var(--space-#{$step});
+  }
+  .pr-#{$step} {
+    padding-right: var(--space-#{$step});
+  }
+  .pb-#{$step} {
+    padding-bottom: var(--space-#{$step});
+  }
+  .pl-#{$step} {
+    padding-left: var(--space-#{$step});
+  }
+  .px-#{$step} {
+    padding-left: var(--space-#{$step});
+    padding-right: var(--space-#{$step});
+  }
+  .py-#{$step} {
+    padding-top: var(--space-#{$step});
+    padding-bottom: var(--space-#{$step});
+  }
+}
+
+// 3. Хелперы для margin
+@each $step in $space-steps {
+  .m-#{$step} {
+    margin: var(--space-#{$step});
+  }
+  .mt-#{$step} {
+    margin-top: var(--space-#{$step});
+  }
+  .mr-#{$step} {
+    margin-right: var(--space-#{$step});
+  }
+  .mb-#{$step} {
+    margin-bottom: var(--space-#{$step});
+  }
+  .ml-#{$step} {
+    margin-left: var(--space-#{$step});
+  }
+  .mx-#{$step} {
+    margin-left: var(--space-#{$step});
+    margin-right: var(--space-#{$step});
+  }
+  .my-#{$step} {
+    margin-top: var(--space-#{$step});
+    margin-bottom: var(--space-#{$step});
+  }
+}
+
+// 4. Хелперы для gap
+@each $step in $space-steps {
+  .gap-#{$step} {
+    gap: var(--space-#{$step});
+  }
+  .gap-x-#{$step} {
+    column-gap: var(--space-#{$step});
+  }
+  .gap-y-#{$step} {
+    row-gap: var(--space-#{$step});
+  }
+}

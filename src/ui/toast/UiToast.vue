@@ -1,0 +1,212 @@
+<template>
+  <div class="ui-toast-container position-fixed z-1000" aria-live="polite">
+    <TransitionGroup name="toast">
+      <div
+        v-for="entry in toastEntries"
+        :key="entry.key"
+        class="ui-toast__stack position-relative"
+        :class="{ 'ui-toast__stack--stacked': entry.stacked }"
+        :style="getStackStyle(entry)"
+      >
+        <article
+          v-for="(message, index) in entry.messages"
+          :key="message.id"
+          class="ui-toast flex align-items-center gap-3"
+          :class="`ui-toast--${getVisualType(message.type)}`"
+          :style="getStackItemStyle(index, entry.messages.length, entry.stacked)"
+          role="status"
+        >
+          <div class="ui-toast__icon">
+            <slot name="icon" :message="message" :type="message.type">
+              <component :is="getIcon(message.type)" :size="22" />
+            </slot>
+          </div>
+          <div class="ui-toast__content">
+            <slot :message="message" :text="message.text" :type="message.type">
+              {{ message.text }}
+            </slot>
+          </div>
+          <button
+            class="ui-toast__close"
+            type="button"
+            aria-label="Close notification"
+            @click="deleteMessage(message.id)"
+          >
+            <UiIconCrossFilled :size="18" />
+          </button>
+        </article>
+      </div>
+    </TransitionGroup>
+  </div>
+</template>
+
+<script setup>
+import { computed } from 'vue';
+import { useMessagesStore } from '@/shared/store/use_messages.store';
+import UiIconErrorFilled from '@/ui/icon/fill/UiIconErrorFilled.vue';
+import UiIconInfoFilled from '@/ui/icon/fill/UiIconInfoFilled.vue';
+import UiIconSuccessFilled from '@/ui/icon/fill/UiIconSuccessFilled.vue';
+import UiIconWarningFilled from '@/ui/icon/fill/UiIconWarningFilled.vue';
+
+const { messages, deleteMessage } = useMessagesStore();
+
+const icons = {
+  info: UiIconInfoFilled,
+  warning: UiIconWarningFilled,
+  success: UiIconSuccessFilled,
+  error: UiIconErrorFilled,
+};
+
+const toastEntries = computed(() => {
+  const entries = [];
+  const stacks = new Map();
+
+  for (const message of messages.value) {
+    if (!message.stacked) {
+      entries.push({
+        key: message.id,
+        stacked: false,
+        messages: [message],
+      });
+      continue;
+    }
+
+    let entry = stacks.get(message.stack_id);
+
+    if (!entry) {
+      entry = {
+        key: `stack-${message.stack_id}`,
+        stacked: true,
+        messages: [],
+      };
+      stacks.set(message.stack_id, entry);
+      entries.push(entry);
+    }
+
+    entry.messages.push(message);
+  }
+
+  return entries;
+});
+
+function getVisualType(type) {
+  return Object.hasOwn(icons, type) ? type : 'info';
+}
+
+function getIcon(type) {
+  return icons[getVisualType(type)];
+}
+
+function getStackItemStyle(index, length, stacked) {
+  if (!stacked) {
+    return undefined;
+  }
+
+  const offset = (length - 1) * 8;
+
+  return {
+    position: index === 0 ? 'relative' : 'absolute',
+    top: index === 0 ? '0px' : `${offset - index * 8}px`,
+    zIndex: length - index,
+    transform: `scale(${1 - index * 0.025})`,
+  };
+}
+
+function getStackStyle(entry) {
+  if (!entry.stacked) {
+    return undefined;
+  }
+
+  return {
+    '--toast-stack-offset': `${(entry.messages.length - 1) * 8}px`,
+  };
+}
+</script>
+
+<style scoped>
+.ui-toast-container {
+  top: 1rem;
+  right: 1rem;
+  width: min(24rem, calc(100vw - 2rem));
+  pointer-events: none;
+}
+
+.ui-toast__stack {
+  margin-bottom: 0.75rem;
+  pointer-events: none;
+}
+
+.ui-toast__stack--stacked {
+  padding-top: var(--toast-stack-offset);
+}
+
+.ui-toast {
+  width: 100%;
+  padding: 0.875rem;
+  border: 1px solid var(--color-border);
+  border-left: 0.25rem solid var(--toast-accent);
+  border-radius: 0.5rem;
+  background-color: var(--color-surface);
+  color: var(--color-text-primary);
+  box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 18%);
+  pointer-events: auto;
+}
+
+.ui-toast--success {
+  --toast-accent: var(--color-green-50);
+}
+
+.ui-toast--warning {
+  --toast-accent: var(--color-orange-50);
+}
+
+.ui-toast--info {
+  --toast-accent: var(--color-blue-50);
+}
+
+.ui-toast--error {
+  --toast-accent: var(--color-red-50);
+}
+
+.ui-toast__icon {
+  flex: 0 0 auto;
+  color: var(--toast-accent);
+}
+
+.ui-toast__content {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.ui-toast__close {
+  flex: 0 0 auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+
+.ui-toast__close:hover {
+  color: var(--color-text-primary);
+}
+
+.toast-enter-active,
+.toast-leave-active,
+.toast-move {
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+.toast-enter-from,
+.toast-leave-to {
+  opacity: 0;
+  transform: translateX(1rem);
+}
+
+.toast-leave-active {
+  position: absolute;
+}
+</style>

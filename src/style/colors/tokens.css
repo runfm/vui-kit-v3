@@ -1,0 +1,8 @@
+@import './palette.css';
+
+:root {
+  --color-accent: var(--color-red-50);
+  --color-err: var(--color-red-50);
+  --color-ok: var(--color-green-50);
+  --color-warn: var(--color-orange-50);
+}

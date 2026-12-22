@@ -1,0 +1,16 @@
+:root {
+  /* Типографическая шкала */
+  --font-size-xs: 0.75rem; /* 12px — мелкие подписи, бейджи */
+  --font-size-sm: 0.875rem; /* 14px — вторичный текст, хинты */
+  --font-size-base: 1rem; /* 16px — основной текст */
+  --font-size-md: 1.125rem; /* 18px — лид-параграфы */
+  --font-size-lg: 1.25rem; /* 20px — h4/h5 */
+  --font-size-xl: 1.5rem; /* 24px — h3 */
+  --font-size-2xl: 2rem; /* 32px — h2 */
+  --font-size-3xl: 2.5rem; /* 40px — h1 */
+
+  /* Межстрочный интервал */
+  --line-height-tight: 1.2; /* заголовки */
+  --line-height-normal: 1.5; /* основной текст */
+  --line-height-relaxed: 1.7; /* лонгриды */
+}

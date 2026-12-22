@@ -1,0 +1,73 @@
+/* reset.css */
+
+/* 1. Единая модель размеров */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* 2. Убираем стандартные отступы у body и корневых элементов */
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+/* 3. Базовая типографика */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  line-height: 1.5;
+}
+
+body {
+  min-height: 100vh;
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 4. Изображения, медиа и формы не выходят за контейнер */
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* 5. Формы наследуют шрифт */
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+/* 6. Заголовки и параграфы без лишних отступов */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  margin: 0;
+}
+
+/* 8. Ссылки без подчёркивания по умолчанию (опционально) */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* 9. Убираем «прыжок» при скрытии скролла */
+html:focus-within {
+  scroll-behavior: smooth;
+}

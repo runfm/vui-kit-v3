@@ -1,0 +1,11 @@
+.is-rotating {
+  animation: spin 2s linear infinite;
+  transform-box: view-box;
+  transform-origin: center;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

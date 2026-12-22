@@ -1,0 +1,66 @@
+:root {
+  /* --- Базовые цвета --- */
+  --color-white: #ffffff;
+  --color-black: #000000;
+
+  /* --- Палитра серого (от светлого к тёмному) --- */
+  --color-grey-10: #f5f6f7; /* Почти белый фон */
+  --color-grey-20: #e9ebee; /* Лёгкие разделители */
+  --color-grey-30: #d8dbdf;
+  --color-grey-40: #c5c9cf;
+  --color-grey-50: #b0b6bc; /* Нейтральный фон карточек/панелей */
+  --color-grey-60: #9aa1a9;
+  --color-grey-70: #7f8892;
+  --color-grey-80: #67717d; /* Тёмный текст, границы */
+  --color-grey-90: #4b545e; /* Почти чёрный, основной текст */
+
+  /* --- Красный (Акцент / Ошибка) --- */
+  /* Базовый акцент (чуть ближе к розовому, как ты просил) */
+  --color-red-50: #eb4d4b;
+
+  /* Палитра красного: от очень светлого до насыщенного */
+  --color-red-10: #fff5f5; /* Очень лёгкий фон */
+  --color-red-20: #ffeaea;
+  --color-red-30: #ffd9d9;
+  --color-red-40: #ffc4c4;
+  --color-red-60: #e03636;
+  --color-red-70: #cc2a2a;
+  --color-red-80: #b31e1e;
+  --color-red-90: #991515;
+
+  /* --- Синий (Информация) --- */
+  --color-blue-50: #3b82f6;
+
+  --color-blue-10: #eff6ff;
+  --color-blue-20: #dbeafe;
+  --color-blue-30: #bfdbfe;
+  --color-blue-40: #93c5fd;
+  --color-blue-60: #2563eb;
+  --color-blue-70: #1d4ed8;
+  --color-blue-80: #1e40af;
+  --color-blue-90: #1e3a8a;
+
+  /* --- Зелёный (OK / Успех) --- */
+  --color-green-50: #2ecc71; /* Чистый, узнаваемый зелёный */
+
+  --color-green-10: #f1fdf6;
+  --color-green-20: #e3fae0;
+  --color-green-30: #d4f5cb;
+  --color-green-40: #c6f0b6;
+  --color-green-60: #27b862;
+  --color-green-70: #1f964e;
+  --color-green-80: #177a40;
+  --color-green-90: #0f5e31;
+
+  /* --- Оранжевый (Warning / Внимание) --- */
+  --color-orange-50: #f39c12; /* Янтарный, тёплый */
+
+  --color-orange-10: #fef6f0;
+  --color-orange-20: #fdf0e6;
+  --color-orange-30: #fcead8;
+  --color-orange-40: #fbdfc9;
+  --color-orange-60: #e68e0f;
+  --color-orange-70: #c77a0d;
+  --color-orange-80: #a8660b;
+  --color-orange-90: #8a5409;
+}

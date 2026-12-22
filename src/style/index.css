@@ -1,0 +1,19 @@
+@import './reset.css';
+@import './sizing/index.css';
+@import './colors/tokens.css';
+@import './themes/index.css';
+@import './helpers/index.css';
+
+html {
+  color-scheme: light dark;
+}
+
+body {
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-normal);
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}

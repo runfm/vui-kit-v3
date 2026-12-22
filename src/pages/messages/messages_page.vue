@@ -15,7 +15,7 @@
       <UiButton
         @click="
           showError({
-            duration: null,
+            duration: 5,
             text: 'Grouped error message',
             stacked: true,
             group_type: 'messages-playground-error',

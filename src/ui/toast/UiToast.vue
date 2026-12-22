@@ -11,11 +11,22 @@
         <article
           v-for="(message, index) in entry.messages"
           :key="message.id"
-          class="ui-toast flex align-items-center gap-3"
+          class="ui-toast flex align-items-center gap-3 border-radius"
           :class="`ui-toast--${getVisualType(message.type)}`"
           :style="getStackItemStyle(index, entry.messages.length, entry.stacked)"
-          role="status"
+          role="button"
+          tabindex="0"
+          @click="deleteMessage(message.id)"
+          @keydown.enter.space.prevent="deleteMessage(message.id)"
+          @mouseenter="pauseMessage(message.id)"
+          @mouseleave="resumeMessage(message.id)"
         >
+          <div
+            v-if="message.duration_ms !== null"
+            class="ui-toast__progress"
+            :style="{ '--toast-duration': `${message.duration_ms}ms` }"
+            aria-hidden="true"
+          />
           <div class="ui-toast__icon">
             <slot name="icon" :message="message" :type="message.type">
               <component :is="getIcon(message.type)" :size="22" />
@@ -26,14 +37,6 @@
               {{ message.text }}
             </slot>
           </div>
-          <button
-            class="ui-toast__close"
-            type="button"
-            aria-label="Close notification"
-            @click="deleteMessage(message.id)"
-          >
-            <UiIconCrossFilled :size="18" />
-          </button>
         </article>
       </div>
     </TransitionGroup>
@@ -48,7 +51,7 @@ import UiIconInfoFilled from '@/ui/icon/fill/UiIconInfoFilled.vue';
 import UiIconSuccessFilled from '@/ui/icon/fill/UiIconSuccessFilled.vue';
 import UiIconWarningFilled from '@/ui/icon/fill/UiIconWarningFilled.vue';
 
-const { messages, deleteMessage } = useMessagesStore();
+const { messages, deleteMessage, pauseMessage, resumeMessage } = useMessagesStore();
 
 const icons = {
   info: UiIconInfoFilled,
@@ -141,15 +144,39 @@ function getStackStyle(entry) {
 }
 
 .ui-toast {
+  position: relative;
   width: 100%;
+  overflow: hidden;
   padding: 0.875rem;
   border: 1px solid var(--color-border);
   border-left: 0.25rem solid var(--toast-accent);
-  border-radius: 0.5rem;
   background-color: var(--color-surface);
   color: var(--color-text-primary);
   box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 18%);
   pointer-events: auto;
+  cursor: pointer;
+}
+
+.ui-toast__progress {
+  position: absolute;
+  z-index: 0;
+  inset: 0 auto 0 0;
+  width: 100%;
+  background-color: var(--toast-accent);
+  pointer-events: none;
+  animation: toast-progress var(--toast-duration) linear forwards;
+}
+
+[data-theme='dark'] .ui-toast__progress {
+  opacity: 0.09;
+}
+
+[data-theme='light'] .ui-toast__progress {
+  opacity: 0.04;
+}
+
+.ui-toast:hover .ui-toast__progress {
+  animation-play-state: paused;
 }
 
 .ui-toast--success {
@@ -169,27 +196,18 @@ function getStackStyle(entry) {
 }
 
 .ui-toast__icon {
+  position: relative;
+  z-index: 1;
   flex: 0 0 auto;
   color: var(--toast-accent);
 }
 
 .ui-toast__content {
+  position: relative;
+  z-index: 1;
   flex: 1;
   min-width: 0;
   overflow-wrap: anywhere;
-}
-
-.ui-toast__close {
-  flex: 0 0 auto;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--color-text-secondary);
-  cursor: pointer;
-}
-
-.ui-toast__close:hover {
-  color: var(--color-text-primary);
 }
 
 .toast-enter-active,
@@ -208,5 +226,11 @@ function getStackStyle(entry) {
 
 .toast-leave-active {
   position: absolute;
+}
+
+@keyframes toast-progress {
+  to {
+    width: 0;
+  }
 }
 </style>

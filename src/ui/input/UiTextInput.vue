@@ -5,7 +5,7 @@
     :disabled="props.disabled"
     :maxlength="props.maxlength"
     :type="inputType"
-    class="ui-text-input"
+    class="ui-text-input border-radius"
   />
 </template>
 
@@ -53,7 +53,6 @@ const inputType = computed(() => {
   min-width: 0;
   padding: 0.5rem 0.75rem;
   border: 1px solid var(--color-border);
-  border-radius: 0.375rem;
   background-color: var(--color-input-background);
   color: var(--color-text-primary);
   font: inherit;

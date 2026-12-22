@@ -3,7 +3,7 @@
     <slot name="left-value" />
     <input
       v-bind="$attrs"
-      class="ui-switch"
+      class="ui-switch border-radius-pill"
       type="checkbox"
       :checked="Object.is(modelValue, rightValue)"
       :indeterminate.prop="indeterminate"
@@ -62,7 +62,6 @@ function handleChange(event) {
   margin: 0;
   appearance: none;
   border: 0;
-  border-radius: 999px;
   background-color: var(--color-input-background, #9ca3af);
   cursor: pointer;
   transition: background-color 0.2s ease;

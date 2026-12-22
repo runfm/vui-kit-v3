@@ -1,5 +1,10 @@
 <template>
-  <button class="ui-button" :class="`ui-button--${layout}`" :type="type" :disabled="disabled">
+  <button
+    class="ui-button"
+    :class="[`ui-button--${layout}`, layout === 'ghost' ? 'border-radius-none' : 'border-radius']"
+    :type="type"
+    :disabled="disabled"
+  >
     <slot />
   </button>
 </template>
@@ -29,7 +34,6 @@ defineProps({
   justify-content: center;
   padding: 0.5rem 1rem;
   border: 1px solid;
-  border-radius: 0.375rem;
   font: inherit;
   cursor: pointer;
   transition:
@@ -71,7 +75,6 @@ defineProps({
   border-color: transparent;
   background-color: transparent;
   color: var(--color-text-primary);
-  border-radius: 0;
 }
 
 .ui-button--ghost:hover:not(:disabled) {

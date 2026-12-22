@@ -25,7 +25,7 @@
     </div>
 
     <UiBackdrop v-model="isOpen" :closable="closable">
-      <div class="backdrop-page__content">
+      <div class="backdrop-page__content border-radius">
         <p>Backdrop is open.</p>
         <UiButton @click="isOpen = false">Close</UiButton>
       </div>
@@ -47,7 +47,6 @@ const closable = reactive({
 <style scoped>
 .backdrop-page__content {
   padding: 1rem;
-  border-radius: 0.375rem;
   background-color: var(--color-background);
   color: var(--color-text-primary);
   text-align: center;

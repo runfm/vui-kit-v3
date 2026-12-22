@@ -32,7 +32,7 @@
       </UiHint>
 
       <UiHint position="left" cursor-follow>
-        <div class="hint-page__wide-trigger flex align-items-center">
+        <div class="hint-page__wide-trigger flex align-items-center border-radius">
           Move across this wide area
         </div>
         <template #hint>Cursor-follow hint</template>
@@ -56,7 +56,6 @@
   height: 4rem;
   justify-content: center;
   border: 1px solid var(--color-border);
-  border-radius: 0.375rem;
   background-color: var(--color-input-background);
   cursor: help;
 }

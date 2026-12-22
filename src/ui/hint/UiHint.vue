@@ -15,7 +15,7 @@
       <div
         v-if="isOpen"
         ref="hintRef"
-        class="ui-hint position-fixed z-1000"
+        class="ui-hint position-fixed z-1000 border-radius"
         :style="hintStyle"
         role="tooltip"
       >
@@ -241,7 +241,6 @@ onBeforeUnmount(() => {
 .ui-hint {
   max-width: min(20rem, calc(100vw - 1rem));
   padding: 0.5rem 0.75rem;
-  border-radius: 0.375rem;
   background-color: var(--color-grey-90);
   color: var(--color-grey-10);
   font-size: 0.875rem;

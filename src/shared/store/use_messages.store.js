@@ -18,7 +18,9 @@ function deleteMessage(message_id) {
   const timer = timers.get(message_id);
 
   if (timer !== undefined) {
-    clearTimeout(timer);
+    if (timer.timeout_id !== null) {
+      clearTimeout(timer.timeout_id);
+    }
     timers.delete(message_id);
   }
 
@@ -28,6 +30,29 @@ function deleteMessage(message_id) {
   ) {
     stackIds.delete(message.group_type);
   }
+}
+
+function pauseMessage(message_id) {
+  const timer = timers.get(message_id);
+
+  if (!timer || timer.timeout_id === null) {
+    return;
+  }
+
+  clearTimeout(timer.timeout_id);
+  timer.remaining = Math.max(0, timer.remaining - (Date.now() - timer.started_at));
+  timer.timeout_id = null;
+}
+
+function resumeMessage(message_id) {
+  const timer = timers.get(message_id);
+
+  if (!timer || timer.timeout_id !== null) {
+    return;
+  }
+
+  timer.started_at = Date.now();
+  timer.timeout_id = setTimeout(() => deleteMessage(message_id), timer.remaining);
 }
 
 function addMessage(
@@ -52,6 +77,7 @@ function addMessage(
     group_type,
     stacked,
     stack_id,
+    duration_ms: duration === null ? null : Math.max(0, Number(duration) * 1000),
   };
 
   messages.value.unshift(message);
@@ -66,8 +92,14 @@ function addMessage(
     }
   }
 
-  if (duration !== null) {
-    timers.set(id, setTimeout(() => deleteMessage(id), Math.max(0, Number(duration) * 1000)));
+  if (message.duration_ms !== null) {
+    const timer = {
+      remaining: message.duration_ms,
+      started_at: Date.now(),
+      timeout_id: null,
+    };
+    timer.timeout_id = setTimeout(() => deleteMessage(id), timer.remaining);
+    timers.set(id, timer);
   }
 
   return id;
@@ -107,6 +139,8 @@ export function useMessagesStore() {
     stack_length,
     addMessage,
     deleteMessage,
+    pauseMessage,
+    resumeMessage,
     showInfo,
     showSuccess,
     showWarning,

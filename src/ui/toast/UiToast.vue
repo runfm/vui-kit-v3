@@ -8,36 +8,47 @@
         :class="{ 'ui-toast__stack--stacked': entry.stacked }"
         :style="getStackStyle(entry)"
       >
-        <article
-          v-for="(message, index) in entry.messages"
-          :key="message.id"
-          class="ui-toast flex align-items-center gap-3 border-radius"
-          :class="`ui-toast--${getVisualType(message.type)}`"
-          :style="getStackItemStyle(index, entry.messages.length, entry.stacked)"
-          role="button"
-          tabindex="0"
-          @click="deleteMessage(message.id)"
-          @keydown.enter.space.prevent="deleteMessage(message.id)"
-          @mouseenter="pauseMessage(message.id)"
-          @mouseleave="resumeMessage(message.id)"
-        >
+        <TransitionGroup name="toast">
           <div
-            v-if="message.duration_ms !== null"
-            class="ui-toast__progress"
-            :style="{ '--toast-duration': `${message.duration_ms}ms` }"
-            aria-hidden="true"
-          />
-          <div class="ui-toast__icon">
-            <slot name="icon" :message="message" :type="message.type">
-              <component :is="getIcon(message.type)" :size="22" />
-            </slot>
+            v-for="(message, index) in entry.messages"
+            :key="message.id"
+            class="ui-toast__item"
+            :class="{
+              'ui-toast__item--stacked': entry.stacked,
+              'ui-toast__item--stacked-front': entry.stacked && index === 0,
+            }"
+            :style="getStackItemStyle(index, entry.messages.length, entry.stacked)"
+          >
+            <article
+              class="ui-toast flex align-items-center gap-3 border-radius"
+              :class="`ui-toast--${getVisualType(message.type)}`"
+              :style="getStackVisualStyle(index, entry.stacked)"
+              role="button"
+              tabindex="0"
+              @click="deleteMessage(message.id)"
+              @keydown.enter.space.prevent="deleteMessage(message.id)"
+              @mouseenter="pauseMessage(message.id)"
+              @mouseleave="resumeMessage(message.id)"
+            >
+              <div
+                v-if="message.duration_ms !== null"
+                class="ui-toast__progress"
+                :style="{ '--toast-duration': `${message.duration_ms}ms` }"
+                aria-hidden="true"
+              />
+              <div class="ui-toast__icon">
+                <slot name="icon" :message="message" :type="message.type">
+                  <component :is="getIcon(message.type)" :size="22" />
+                </slot>
+              </div>
+              <div class="ui-toast__content">
+                <slot :message="message" :text="message.text" :type="message.type">
+                  {{ message.text }}
+                </slot>
+              </div>
+            </article>
           </div>
-          <div class="ui-toast__content">
-            <slot :message="message" :text="message.text" :type="message.type">
-              {{ message.text }}
-            </slot>
-          </div>
-        </article>
+        </TransitionGroup>
       </div>
     </TransitionGroup>
   </div>
@@ -108,10 +119,18 @@ function getStackItemStyle(index, length, stacked) {
   const offset = (length - 1) * 8;
 
   return {
-    position: index === 0 ? 'relative' : 'absolute',
     top: index === 0 ? '0px' : `${offset - index * 8}px`,
     zIndex: length - index,
-    transform: `scale(${1 - index * 0.025})`,
+  };
+}
+
+function getStackVisualStyle(index, stacked) {
+  if (!stacked) {
+    return undefined;
+  }
+
+  return {
+    '--toast-stack-scale': 1 - index * 0.025,
   };
 }
 
@@ -143,9 +162,23 @@ function getStackStyle(entry) {
   padding-top: var(--toast-stack-offset);
 }
 
+.ui-toast__item {
+  width: 100%;
+  position: relative;
+}
+
+.ui-toast__item--stacked {
+  position: absolute;
+}
+
+.ui-toast__item--stacked-front {
+  position: relative;
+}
+
 .ui-toast {
   position: relative;
   width: 100%;
+  transform: scale(var(--toast-stack-scale, 1));
   overflow: hidden;
   padding: 0.875rem;
   border: 1px solid var(--color-border);

@@ -4,6 +4,10 @@
 @import './themes/index.css';
 @import './helpers/index.css';
 
+:root {
+  --ui-context-menu-max-height: 50vh;
+}
+
 html {
   color-scheme: light dark;
 }

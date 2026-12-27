@@ -143,7 +143,7 @@ async function updatePosition() {
     menuPosition.value = { left: props.x, top: props.y };
     await nextTick();
 
-    const { width, height } = menuRef.value.getBoundingClientRect();
+    const { offsetWidth: width, offsetHeight: height } = menuRef.value;
     const maxLeft = Math.max(0, window.innerWidth - width);
     const maxTop = Math.max(0, window.innerHeight - height);
     const left = props.x + width > window.innerWidth ? props.x - width : props.x;
@@ -160,17 +160,18 @@ async function updatePosition() {
     return;
   }
 
-  const menuRect = menuRef.value.getBoundingClientRect();
+  const width = menuRef.value.offsetWidth;
+  const height = menuRef.value.offsetHeight;
   const anchorRect = props.anchorElement.getBoundingClientRect();
-  const opensLeft = anchorRect.right + menuRect.width > window.innerWidth;
-  const left = opensLeft ? anchorRect.left - menuRect.width : anchorRect.right;
+  const opensLeft = anchorRect.right + width > window.innerWidth;
+  const left = opensLeft ? anchorRect.left - width : anchorRect.right;
   const top = Math.max(
     0,
-    Math.min(anchorRect.top, window.innerHeight - menuRect.height),
+    Math.min(anchorRect.top, window.innerHeight - height),
   );
 
   submenuPosition.value = {
-    left: Math.max(0, Math.min(left, window.innerWidth - menuRect.width)),
+    left: Math.max(0, Math.min(left, window.innerWidth - width)),
     top,
   };
 }

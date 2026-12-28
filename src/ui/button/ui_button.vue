@@ -10,6 +10,8 @@
 </template>
 
 <script setup>
+defineOptions({ name: 'UiButton' });
+
 defineProps({
   layout: {
     type: String,

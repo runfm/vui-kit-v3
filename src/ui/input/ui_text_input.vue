@@ -10,6 +10,8 @@
 </template>
 
 <script setup>
+defineOptions({ name: 'UiTextInput' });
+
 import { computed } from 'vue';
 
 const model = defineModel({

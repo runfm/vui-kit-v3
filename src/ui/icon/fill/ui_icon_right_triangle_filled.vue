@@ -12,6 +12,8 @@
 </template>
 
 <script setup>
+defineOptions({ name: 'UiIconRightTriangleFilled' });
+
 defineProps({
   size: {
     type: [Number, String],

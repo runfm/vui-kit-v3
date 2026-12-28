@@ -17,6 +17,8 @@
 </template>
 
 <script setup>
+defineOptions({ name: 'UiIconGearFilled' });
+
 defineProps({
   size: {
     type: [Number, String],

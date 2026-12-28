@@ -20,6 +20,8 @@
 </template>
 
 <script setup>
+defineOptions({ name: 'UiBackdrop' });
+
 import { computed, onBeforeUnmount, onMounted, watch } from 'vue';
 
 const props = defineProps({

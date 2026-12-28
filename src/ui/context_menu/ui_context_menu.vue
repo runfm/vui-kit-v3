@@ -60,8 +60,10 @@
 </template>
 
 <script setup>
+defineOptions({ name: 'UiContextMenu' });
+
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
-import UiIconRightTriangleFilled from '@/ui/icon/fill/UiIconRightTriangleFilled.vue';
+import UiIconRightTriangleFilled from '@/ui/icon/fill/ui_icon_right_triangle_filled.vue';
 
 const props = defineProps({
   x: {

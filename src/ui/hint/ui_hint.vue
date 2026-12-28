@@ -26,6 +26,8 @@
 </template>
 
 <script setup>
+defineOptions({ name: 'UiHint' });
+
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 
 const props = defineProps({

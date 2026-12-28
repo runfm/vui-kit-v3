@@ -14,6 +14,8 @@
 </template>
 
 <script setup>
+defineOptions({ name: 'UiIconSuccessFilled' });
+
 defineProps({
   size: {
     type: [Number, String],

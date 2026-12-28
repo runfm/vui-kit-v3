@@ -9,7 +9,10 @@ const app = createApp(App);
 const uiComponents = import.meta.glob('./ui/**/*.vue', { eager: true });
 
 for (const [path, module] of Object.entries(uiComponents)) {
-  const componentName = path.slice(path.lastIndexOf('/') + 1).replace(/\.vue$/, '');
+  const fileName = path.slice(path.lastIndexOf('/') + 1).replace(/\.vue$/, '');
+  const componentName =
+    module.default.name ||
+    fileName.replace(/(^|_)([a-z])/g, (_, separator, letter) => letter.toUpperCase());
   app.component(componentName, module.default);
 }
 

@@ -14,6 +14,8 @@
 </template>
 
 <script setup>
+defineOptions({ name: 'UiIconCrossFilled' });
+
 defineProps({
   size: {
     type: [Number, String],

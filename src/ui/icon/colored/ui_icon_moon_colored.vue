@@ -19,6 +19,8 @@
 </template>
 
 <script setup>
+defineOptions({ name: 'UiIconMoonColored' });
+
 defineProps({
   size: {
     type: [Number, String],

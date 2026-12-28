@@ -14,6 +14,8 @@
 </template>
 
 <script setup>
+defineOptions({ name: 'UiIconErrorFilled' });
+
 defineProps({
   size: {
     type: [Number, String],

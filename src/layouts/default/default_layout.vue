@@ -19,6 +19,9 @@
       <router-link to="/context_menu">
         <UiButton layout="ghost">Context menu</UiButton>
       </router-link>
+      <router-link to="/date-operations">
+        <UiButton layout="ghost">Date operations</UiButton>
+      </router-link>
       <div class="grow-1"></div>
       <UiSwitch v-model="theme" left-value="dark" right-value="light">
         <template #left-value>

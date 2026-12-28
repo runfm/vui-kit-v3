@@ -3,6 +3,7 @@ import { createWebHistory, createRouter } from 'vue-router';
 import DefaultLayout from '@/layouts/default/default_layout.vue';
 import BackdropPage from '@/pages/backdrop/backdrop_page.vue';
 import ContextMenuPage from '@/pages/context_menu/context_menu_page.vue';
+import DateOperationsPage from '@/pages/date_operations/date_operations_page.vue';
 import HintPage from '@/pages/hint/hint_page.vue';
 import MessagesPage from '@/pages/messages/messages_page.vue';
 import TextInputPage from '@/pages/text_input/text_input_page.vue';
@@ -37,6 +38,10 @@ const routes = [
       {
         path: 'context_menu',
         component: ContextMenuPage,
+      },
+      {
+        path: 'date-operations',
+        component: DateOperationsPage,
       },
     ],
   },

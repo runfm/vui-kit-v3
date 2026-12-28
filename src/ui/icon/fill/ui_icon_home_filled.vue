@@ -14,6 +14,8 @@
 </template>
 
 <script setup>
+defineOptions({ name: 'UiIconHomeFilled' });
+
 defineProps({
   size: {
     type: [Number, String],

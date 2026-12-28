@@ -8,12 +8,14 @@
     focusable="false"
   >
     <path
-      d="M18.3 5.71a1 1 0 0 0-1.41 0L12 10.59 7.11 5.7A1 1 0 0 0 5.7 7.11L10.59 12 5.7 16.89a1 1 0 1 0 1.41 1.41L12 13.41l4.89 4.89a1 1 0 0 0 1.41-1.41L13.41 12l4.89-4.89a1 1 0 0 0 0-1.4z"
+      d="M12 3.2 1.8 20.5a1 1 0 0 0 .86 1.5h18.68a1 1 0 0 0 .86-1.5L12 3.2zm0 5.3c.55 0 1 .45 1 1v5a1 1 0 1 1-2 0v-5c0-.55.45-1 1-1zm0 10.5a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"
     />
   </svg>
 </template>
 
 <script setup>
+defineOptions({ name: 'UiIconWarningFilled' });
+
 defineProps({
   size: {
     type: [Number, String],

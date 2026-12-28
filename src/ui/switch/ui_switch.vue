@@ -14,7 +14,7 @@
 </template>
 
 <script setup>
-defineOptions({ inheritAttrs: false });
+defineOptions({ name: 'UiSwitch', inheritAttrs: false });
 
 const props = defineProps({
   modelValue: {

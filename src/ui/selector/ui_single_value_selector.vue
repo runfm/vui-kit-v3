@@ -32,6 +32,8 @@
 </template>
 
 <script setup>
+defineOptions({ name: 'UiSingleValueSelector' });
+
 import {
   computed,
   nextTick,

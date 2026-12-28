@@ -55,12 +55,14 @@
 </template>
 
 <script setup>
+defineOptions({ name: 'UiToast' });
+
 import { computed } from 'vue';
 import { useMessagesStore } from '@/shared/store/use_messages.store';
-import UiIconErrorFilled from '@/ui/icon/fill/UiIconErrorFilled.vue';
-import UiIconInfoFilled from '@/ui/icon/fill/UiIconInfoFilled.vue';
-import UiIconSuccessFilled from '@/ui/icon/fill/UiIconSuccessFilled.vue';
-import UiIconWarningFilled from '@/ui/icon/fill/UiIconWarningFilled.vue';
+import UiIconErrorFilled from '@/ui/icon/fill/ui_icon_error_filled.vue';
+import UiIconInfoFilled from '@/ui/icon/fill/ui_icon_info_filled.vue';
+import UiIconSuccessFilled from '@/ui/icon/fill/ui_icon_success_filled.vue';
+import UiIconWarningFilled from '@/ui/icon/fill/ui_icon_warning_filled.vue';
 
 const { messages, deleteMessage, pauseMessage, resumeMessage } = useMessagesStore();
 

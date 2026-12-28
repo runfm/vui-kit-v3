@@ -5,6 +5,7 @@
     :class="{ 'ui-single-value-selector--block': block }"
     role="radiogroup"
     aria-label="Value selector"
+    @scroll="updateBackdropPosition"
   >
     <span
       class="ui-single-value-selector__backdrop border-radius-inner"
@@ -131,7 +132,7 @@ function updateBackdropPosition() {
   const rootRect = rootElement.getBoundingClientRect();
   const selectedRect = selectedElement.getBoundingClientRect();
   const nextPosition = {
-    left: selectedRect.left - rootRect.left - rootElement.clientLeft,
+    left: selectedRect.left - rootRect.left - rootElement.clientLeft + rootElement.scrollLeft,
     width: selectedRect.width,
   };
 
@@ -227,7 +228,11 @@ onBeforeUnmount(() => {
   position: relative;
   display: inline-flex;
   width: fit-content;
+  max-width: 100%;
+  min-width: 0;
   align-items: stretch;
+  overflow-x: auto;
+  overflow-y: hidden;
   padding: 0 var(--ui-single-value-selector-content-padding-vertical);
   border: 1px solid var(--color-border);
   background-color: var(--color-input-background);
@@ -275,7 +280,7 @@ onBeforeUnmount(() => {
 }
 
 .ui-single-value-selector--block .ui-single-value-selector__option {
-  flex: 1 1 0;
+  flex: 1 0 auto;
 }
 
 .ui-single-value-selector__option:disabled {

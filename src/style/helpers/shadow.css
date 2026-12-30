@@ -1,0 +1,11 @@
+.shadow-sm {
+  box-shadow: 0 0.25rem 0.75rem rgb(0 0 0 / 25%);
+}
+
+.shadow-md {
+  box-shadow: 0 0.5rem 1.25rem rgb(0 0 0 / 20%);
+}
+
+.shadow-lg {
+  box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 18%);
+}

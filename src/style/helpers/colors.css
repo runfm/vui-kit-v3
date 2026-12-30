@@ -25,3 +25,7 @@
 .color-accent {
   color: var(--color-accent);
 }
+
+.color-text-primary {
+  color: var(--color-text-primary);
+}

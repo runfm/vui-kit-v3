@@ -1,6 +1,6 @@
 <template>
   <button
-    class="ui-button"
+    class="ui-button flex-center py-2 px-4 cursor-pointer border"
     :class="[`ui-button--${layout}`, layout === 'ghost' ? 'border-radius-none' : 'border-radius']"
     :type="type"
     :disabled="disabled"
@@ -31,13 +31,7 @@ defineProps({
 
 <style scoped>
 .ui-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.5rem 1rem;
-  border: 1px solid;
   font: inherit;
-  cursor: pointer;
   transition:
     color 0.2s ease,
     border-color 0.2s ease,
@@ -55,7 +49,8 @@ defineProps({
 }
 
 .ui-button--primary:disabled {
-  background-color: var(--color-background);
+  background-color: var(--color-accent-muted);
+  border-color: var(--color-accent-muted);
 }
 
 .ui-button--primary:hover:not(:disabled) {
@@ -68,6 +63,11 @@ defineProps({
   color: var(--color-text-primary);
 }
 
+.ui-button--default:disabled {
+  border-color: var(--color-text-muted);
+  color: var(--color-text-muted);
+}
+
 .ui-button--default:hover:not(:disabled) {
   border-color: var(--color-accent);
   color: var(--color-accent);
@@ -77,6 +77,10 @@ defineProps({
   border-color: transparent;
   background-color: transparent;
   color: var(--color-text-primary);
+}
+
+.ui-button--ghost:disabled {
+  color: var(--color-text-muted);
 }
 
 .ui-button--ghost:hover:not(:disabled) {

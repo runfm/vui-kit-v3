@@ -1,15 +1,22 @@
 <template>
   <div
     ref="rootRef"
-    class="ui-single-value-selector border-radius"
-    :class="{ 'ui-single-value-selector--block': block }"
+    class="ui-single-value-selector border-radius position-relative px-1 border"
+    :class="{
+      'ui-single-value-selector--block': block,
+      flex: block,
+      'inline-flex': !block,
+    }"
     role="radiogroup"
     aria-label="Value selector"
     @scroll="updateBackdropPosition"
   >
     <span
-      class="ui-single-value-selector__backdrop border-radius-inner"
-      :class="{ 'ui-single-value-selector__backdrop--ready': isPositionReady }"
+      class="ui-single-value-selector__backdrop border-radius-inner position-absolute z-0"
+      :class="{
+        'ui-single-value-selector__backdrop--ready': isPositionReady,
+        'transition-transform-width-opacity': isPositionReady,
+      }"
       :style="backdropStyle"
       aria-hidden="true"
     />
@@ -17,7 +24,7 @@
       v-for="(item, index) in items"
       :key="index"
       :ref="(element) => setItemRef(element, index)"
-      class="ui-single-value-selector__option border-radius-inner"
+      class="ui-single-value-selector__option border-radius-inner px-3 py-2 position-relative color-text-primary cursor-pointer"
       :class="{ 'ui-single-value-selector__option--selected': isSelected(item) }"
       type="button"
       role="radio"
@@ -214,61 +221,36 @@ onBeforeUnmount(() => {
 
 <style scoped>
 .ui-single-value-selector {
-  --ui-single-value-selector-content-padding-vertical: 0.25rem;
-
-  position: relative;
-  display: inline-flex;
   width: fit-content;
   max-width: 100%;
   min-width: 0;
   align-items: stretch;
   overflow-x: auto;
   overflow-y: hidden;
-  padding: 0 var(--ui-single-value-selector-content-padding-vertical);
-  border: 1px solid var(--color-border);
+  border-color: var(--color-border);
   background-color: var(--color-input-background);
   vertical-align: middle;
 }
 
 .ui-single-value-selector--block {
-  display: flex;
   width: 100%;
 }
 
-.border-radius-inner {
-  border-radius: calc(
-    var(--ui-border-radius-default) - var(--ui-single-value-selector-content-padding-vertical)
-  );
-}
-
 .ui-single-value-selector__backdrop {
-  position: absolute;
-  top: var(--ui-single-value-selector-content-padding-vertical);
-  bottom: var(--ui-single-value-selector-content-padding-vertical);
+  top: var(--space-1);
+  bottom: var(--space-1);
   left: 0;
-  z-index: 0;
   background-color: var(--color-background);
   pointer-events: none;
 }
 
-.ui-single-value-selector__backdrop--ready {
-  transition:
-    transform 0.2s ease,
-    width 0.2s ease,
-    opacity 0.2s ease;
-}
-
 .ui-single-value-selector__option {
-  position: relative;
   z-index: 1;
   flex: 0 0 auto;
   min-width: 0;
-  padding: 0.5rem 0.875rem;
   border: 0;
   background: transparent;
-  color: var(--color-text-primary);
   font: inherit;
-  cursor: pointer;
   transition: color 0.2s ease;
 }
 

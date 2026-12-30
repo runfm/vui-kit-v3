@@ -2,6 +2,7 @@
 
 :root {
   --color-accent: var(--color-red-50);
+  --color-accent-muted: var(--color-red-90);
   --color-err: var(--color-red-50);
   --color-ok: var(--color-green-50);
   --color-warn: var(--color-orange-50);

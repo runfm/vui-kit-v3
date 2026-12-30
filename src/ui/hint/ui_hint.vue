@@ -189,7 +189,7 @@ function updatePosition() {
       candidate.left >= 0 &&
       candidate.top >= 0 &&
       candidate.left + hintRect.width <= viewportWidth &&
-      candidate.top + hintRect.height <= viewportHeight,
+      candidate.top + hintRect.height <= viewportHeight
   );
 
   const candidate = fittingCandidate || candidates[0];
@@ -219,7 +219,7 @@ watch(
     if (disabled) {
       closeHint();
     }
-  },
+  }
 );
 
 onMounted(() => {
@@ -243,9 +243,9 @@ onBeforeUnmount(() => {
 .ui-hint {
   max-width: min(20rem, calc(100vw - 1rem));
   padding: 0.5rem 0.75rem;
-  background-color: var(--color-grey-90);
-  color: var(--color-grey-10);
-  font-size: 0.875rem;
+  background-color: var(--color-input-background);
+  color: var(--color-text-primary);
+  font-size: var(--font-size-sm);
   line-height: 1.25;
   box-shadow: 0 0.25rem 0.75rem rgb(0 0 0 / 25%);
   pointer-events: none;

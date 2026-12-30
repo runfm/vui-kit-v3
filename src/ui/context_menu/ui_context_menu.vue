@@ -2,7 +2,7 @@
   <Teleport to="body">
     <ul
       ref="menuRef"
-      class="ui-context-menu"
+      class="ui-context-menu border-radius"
       :class="rootMenu ? 'ui-context-menu--root' : 'ui-context-menu__submenu'"
       :style="rootMenu ? menuStyle : submenuStyle"
       role="menu"
@@ -17,7 +17,7 @@
         @mouseenter="activateItem(index, item, $event)"
       >
         <div
-          class="ui-context-menu__row"
+          class="ui-context-menu__row border-radius-inner"
           role="menuitem"
           :aria-haspopup="getChildren(item).length ? 'menu' : undefined"
           :aria-expanded="getChildren(item).length ? activeItem === index : undefined"
@@ -119,7 +119,7 @@ function getChildren(item) {
 }
 
 function getLabel(item) {
-  return typeof item === 'string' ? item : item?.label ?? '';
+  return typeof item === 'string' ? item : (item?.label ?? '');
 }
 
 function activateItem(index, item, event) {
@@ -167,10 +167,7 @@ async function updatePosition() {
   const anchorRect = props.anchorElement.getBoundingClientRect();
   const opensLeft = anchorRect.right + width > window.innerWidth;
   const left = opensLeft ? anchorRect.left - width : anchorRect.right;
-  const top = Math.max(
-    0,
-    Math.min(anchorRect.top, window.innerHeight - height),
-  );
+  const top = Math.max(0, Math.min(anchorRect.top, window.innerHeight - height));
 
   submenuPosition.value = {
     left: Math.max(0, Math.min(left, window.innerWidth - width)),
@@ -200,7 +197,7 @@ watch(
     if (props.rootMenu) {
       updatePosition();
     }
-  },
+  }
 );
 
 watch(activeItem, () => {
@@ -231,17 +228,17 @@ onBeforeUnmount(() => {
 
 <style scoped>
 .ui-context-menu {
+  --ui-context-menu-padding-vertical: 0.25rem;
   z-index: 1000;
   min-width: 10rem;
   max-width: min(20rem, calc(100vw - 1rem));
   max-height: var(--ui-context-menu-max-height, 50vh);
   margin: 0;
-  padding: 0.25rem;
+  padding: var(--ui-context-menu-padding-vertical);
   overflow-x: hidden;
   overflow-y: auto;
   list-style: none;
   border: 1px solid var(--color-border);
-  border-radius: 0.375rem;
   background-color: var(--color-surface);
   color: var(--color-text-primary);
   box-shadow: 0 0.5rem 1.25rem rgb(0 0 0 / 20%);
@@ -269,15 +266,17 @@ onBeforeUnmount(() => {
   justify-content: space-between;
   gap: 1rem;
   padding: 0.375rem 0.625rem;
-  border-radius: 0.25rem;
   cursor: pointer;
   white-space: nowrap;
 }
 
+.border-radius-inner {
+  border-radius: calc(var(--ui-border-radius-default) - var(--ui-context-menu-padding-vertical));
+}
+
 .ui-context-menu__row:hover,
-.ui-context-menu__item--has-children
-  > .ui-context-menu__row[aria-expanded='true'] {
-  background-color: var(--color-input-background);
+.ui-context-menu__item--has-children > .ui-context-menu__row[aria-expanded='true'] {
+  background-color: var(--color-background);
 }
 
 .ui-context-menu__arrow {

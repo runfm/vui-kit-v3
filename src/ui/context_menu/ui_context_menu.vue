@@ -2,8 +2,7 @@
   <Teleport to="body">
     <ul
       ref="menuRef"
-      class="ui-context-menu border-radius"
-      :class="rootMenu ? 'ui-context-menu--root' : 'ui-context-menu__submenu'"
+      class="ui-context-menu border-radius p-1 position-fixed z-1000 m-0 surface border color-text-primary shadow-md"
       :style="rootMenu ? menuStyle : submenuStyle"
       role="menu"
       @pointerdown.stop
@@ -11,13 +10,13 @@
       <li
         v-for="(item, index) in items"
         :key="index"
-        class="ui-context-menu__item"
+        class="ui-context-menu__item position-relative"
         :class="{ 'ui-context-menu__item--has-children': getChildren(item).length }"
         role="none"
         @mouseenter="activateItem(index, item, $event)"
       >
         <div
-          class="ui-context-menu__row border-radius-inner"
+          class="ui-context-menu__row border-radius-inner px-3 py-2 flex align-items-center justify-content-between gap-4 cursor-pointer"
           role="menuitem"
           :aria-haspopup="getChildren(item).length ? 'menu' : undefined"
           :aria-expanded="getChildren(item).length ? activeItem === index : undefined"
@@ -228,50 +227,24 @@ onBeforeUnmount(() => {
 
 <style scoped>
 .ui-context-menu {
-  --ui-context-menu-padding-vertical: 0.25rem;
-  z-index: 1000;
   min-width: 10rem;
   max-width: min(20rem, calc(100vw - 1rem));
   max-height: var(--ui-context-menu-max-height, 50vh);
-  margin: 0;
-  padding: var(--ui-context-menu-padding-vertical);
   overflow-x: hidden;
   overflow-y: auto;
   list-style: none;
-  border: 1px solid var(--color-border);
-  background-color: var(--color-surface);
-  color: var(--color-text-primary);
-  box-shadow: 0 0.5rem 1.25rem rgb(0 0 0 / 20%);
+  border-color: var(--color-border);
   transform-origin: top left;
   animation: context-menu-appear 0.12s ease both;
 }
 
-.ui-context-menu--root {
-  position: fixed;
-}
-
-.ui-context-menu__submenu {
-  position: fixed;
-}
-
 .ui-context-menu__item {
-  position: relative;
   min-width: 0;
 }
 
 .ui-context-menu__row {
-  display: flex;
   min-height: 2rem;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 0.375rem 0.625rem;
-  cursor: pointer;
   white-space: nowrap;
-}
-
-.border-radius-inner {
-  border-radius: calc(var(--ui-border-radius-default) - var(--ui-context-menu-padding-vertical));
 }
 
 .ui-context-menu__row:hover,

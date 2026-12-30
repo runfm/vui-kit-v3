@@ -20,7 +20,7 @@
             :style="getStackItemStyle(index, entry.messages.length, entry.stacked)"
           >
             <article
-              class="ui-toast flex align-items-center gap-3 border-radius"
+              class="ui-toast flex align-items-center gap-3 border-radius shadow-lg"
               :class="`ui-toast--${getVisualType(message.type)}`"
               :style="getStackVisualStyle(index, entry.stacked)"
               role="button"
@@ -187,7 +187,6 @@ function getStackStyle(entry) {
   border-left: 0.25rem solid var(--toast-accent);
   background-color: var(--color-surface);
   color: var(--color-text-primary);
-  box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 18%);
   pointer-events: auto;
   cursor: pointer;
 }

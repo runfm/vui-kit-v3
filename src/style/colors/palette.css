@@ -19,14 +19,14 @@
   --color-red-50: #eb4d4b;
 
   /* Палитра красного: от очень светлого до насыщенного */
-  --color-red-10: #fff5f5; /* Очень лёгкий фон */
-  --color-red-20: #ffeaea;
-  --color-red-30: #ffd9d9;
-  --color-red-40: #ffc4c4;
-  --color-red-60: #e03636;
-  --color-red-70: #cc2a2a;
-  --color-red-80: #b31e1e;
-  --color-red-90: #991515;
+  --color-red-10: #fff0f0; /* Очень лёгкий фон */
+  --color-red-20: #ffd6d6;
+  --color-red-30: #ffb3b3;
+  --color-red-40: #ff8585;
+  --color-red-60: #d93636;
+  --color-red-70: #b82020;
+  --color-red-80: #8f1111;
+  --color-red-90: #5c0808;
 
   /* --- Синий (Информация) --- */
   --color-blue-50: #4493f8;

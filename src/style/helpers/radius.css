@@ -6,6 +6,10 @@
   border-radius: var(--ui-border-radius-default);
 }
 
+.border-radius-inner {
+  border-radius: calc(var(--ui-border-radius-default) - var(--space-1));
+}
+
 .border-radius-none {
   border-radius: 0;
 }

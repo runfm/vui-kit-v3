@@ -35,16 +35,7 @@
 <script setup>
 defineOptions({ name: 'UiSingleValueSelector' });
 
-import {
-  computed,
-  nextTick,
-  onBeforeUnmount,
-  onMounted,
-  onUpdated,
-  ref,
-  toRaw,
-  watch,
-} from 'vue';
+import { computed, nextTick, onBeforeUnmount, onMounted, onUpdated, ref, toRaw, watch } from 'vue';
 
 const model = defineModel({
   type: Object,
@@ -81,7 +72,7 @@ const backdropPosition = ref({ left: 0, width: 0 });
 let resizeObserver;
 
 const selectedIndex = computed(() =>
-  props.items.findIndex((item) => toRaw(item) === toRaw(model.value)),
+  props.items.findIndex((item) => toRaw(item) === toRaw(model.value))
 );
 
 const tabbableIndex = computed(() => {
@@ -197,7 +188,7 @@ function handleKeydown(event, index) {
 watch(
   () => [props.items, model.value],
   () => nextTick(updateBackdropPosition),
-  { deep: true, flush: 'post' },
+  { deep: true, flush: 'post' }
 );
 
 onMounted(() => {
@@ -245,7 +236,9 @@ onBeforeUnmount(() => {
 }
 
 .border-radius-inner {
-  border-radius: calc(var(--ui-border-radius-default) - var(--ui-single-value-selector-content-padding-vertical));
+  border-radius: calc(
+    var(--ui-border-radius-default) - var(--ui-single-value-selector-content-padding-vertical)
+  );
 }
 
 .ui-single-value-selector__backdrop {
@@ -254,7 +247,7 @@ onBeforeUnmount(() => {
   bottom: var(--ui-single-value-selector-content-padding-vertical);
   left: 0;
   z-index: 0;
-  background-color: var(--color-surface);
+  background-color: var(--color-background);
   pointer-events: none;
 }
 

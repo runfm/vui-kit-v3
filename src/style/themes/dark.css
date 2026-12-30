@@ -2,8 +2,8 @@
 
 [data-theme='dark'] {
   --color-background: var(--color-grey-90);
-  --color-surface: var(--color-grey-70);
-  --color-input-background: var(--color-grey-80);
+  --color-surface: var(--color-grey-80);
+  --color-input-background: var(--color-grey-70);
 
   --color-text-primary: var(--color-grey-10);
   --color-text-secondary: var(--color-grey-30);

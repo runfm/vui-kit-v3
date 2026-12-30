@@ -5,3 +5,23 @@
 .border-bottom {
   border-bottom: 1px solid var(--color-border);
 }
+
+.color-warning {
+  color: var(--color-orange-50);
+}
+
+.color-info {
+  color: var(--color-blue-50);
+}
+
+.color-error {
+  color: var(--color-red-50);
+}
+
+.color-success {
+  color: var(--color-green-50);
+}
+
+.color-accent {
+  color: var(--color-accent);
+}

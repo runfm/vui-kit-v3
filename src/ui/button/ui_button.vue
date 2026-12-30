@@ -55,7 +55,7 @@ defineProps({
 }
 
 .ui-button--primary:disabled {
-  background-color: var(--color-input-background);
+  background-color: var(--color-background);
 }
 
 .ui-button--primary:hover:not(:disabled) {
@@ -81,6 +81,6 @@ defineProps({
 
 .ui-button--ghost:hover:not(:disabled) {
   color: var(--color-accent);
-  background-color: var(--color-input-background);
+  background-color: var(--color-background);
 }
 </style>

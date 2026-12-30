@@ -8,6 +8,7 @@ import HintPage from '@/pages/hint/hint_page.vue';
 import MessagesPage from '@/pages/messages/messages_page.vue';
 import TextInputPage from '@/pages/text_input/text_input_page.vue';
 import SwitcherPage from '@/pages/switcher/switcher_page.vue';
+import TagsPage from '@/pages/tags/tags_page.vue';
 
 const routes = [
   {
@@ -42,6 +43,10 @@ const routes = [
       {
         path: 'date-operations',
         component: DateOperationsPage,
+      },
+      {
+        path: 'tags',
+        component: TagsPage,
       },
     ],
   },

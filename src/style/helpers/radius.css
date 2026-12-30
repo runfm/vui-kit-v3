@@ -1,5 +1,5 @@
 :root {
-  --ui-border-radius-default: 0.375rem;
+  --ui-border-radius-default: 9px;
 }
 
 .border-radius {

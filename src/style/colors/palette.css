@@ -4,15 +4,15 @@
   --color-black: #000000;
 
   /* --- Палитра серого (от светлого к тёмному) --- */
-  --color-grey-10: #f5f6f7; /* Почти белый фон */
-  --color-grey-20: #e9ebee; /* Лёгкие разделители */
-  --color-grey-30: #d8dbdf;
-  --color-grey-40: #c5c9cf;
-  --color-grey-50: #b0b6bc; /* Нейтральный фон карточек/панелей */
-  --color-grey-60: #9aa1a9;
-  --color-grey-70: #7f8892;
-  --color-grey-80: #67717d; /* Тёмный текст, границы */
-  --color-grey-90: #4b545e; /* Почти чёрный, основной текст */
+  --color-grey-10: #ebeced; /* Почти белый фон */
+  --color-grey-20: #d4d5d7; /* Лёгкие разделители */
+  --color-grey-30: #b3b5b8;
+  --color-grey-40: #94979a;
+  --color-grey-50: #76797d; /* Средний нейтральный оттенок */
+  --color-grey-60: #595c62;
+  --color-grey-70: #3e4147;
+  --color-grey-80: #24282e; /* Тёмный текст, границы */
+  --color-grey-90: #0d1117; /* Почти чёрный, основной текст */
 
   /* --- Красный (Акцент / Ошибка) --- */
   /* Базовый акцент (чуть ближе к розовому, как ты просил) */
@@ -29,16 +29,16 @@
   --color-red-90: #991515;
 
   /* --- Синий (Информация) --- */
-  --color-blue-50: #3b82f6;
+  --color-blue-50: #4493f8;
 
-  --color-blue-10: #eff6ff;
-  --color-blue-20: #dbeafe;
-  --color-blue-30: #bfdbfe;
-  --color-blue-40: #93c5fd;
-  --color-blue-60: #2563eb;
-  --color-blue-70: #1d4ed8;
-  --color-blue-80: #1e40af;
-  --color-blue-90: #1e3a8a;
+  --color-blue-10: #f2f7fd;
+  --color-blue-20: #dfebfb;
+  --color-blue-30: #c3dbf9;
+  --color-blue-40: #91bef8;
+  --color-blue-60: #0f72f0;
+  --color-blue-70: #0f5ec2;
+  --color-blue-80: #0d4996;
+  --color-blue-90: #0b376f;
 
   /* --- Зелёный (OK / Успех) --- */
   --color-green-50: #2ecc71; /* Чистый, узнаваемый зелёный */

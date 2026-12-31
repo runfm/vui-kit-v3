@@ -31,6 +31,9 @@
       <router-link to="/overflow">
         <UiButton layout="ghost">Overflow</UiButton>
       </router-link>
+      <router-link to="/loader">
+        <UiButton layout="ghost">Loader</UiButton>
+      </router-link>
       <div class="grow-1"></div>
       <UiSwitch v-model="theme" left-value="dark" right-value="light">
         <template #left-value>

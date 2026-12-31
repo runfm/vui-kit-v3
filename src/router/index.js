@@ -11,6 +11,7 @@ import OverflowPage from '@/pages/overflow/overflow_page.vue';
 import TextInputPage from '@/pages/text_input/text_input_page.vue';
 import SwitcherPage from '@/pages/switcher/switcher_page.vue';
 import TagsPage from '@/pages/tags/tags_page.vue';
+import LoaderPage from '@/pages/loader/loader_page.vue';
 
 const routes = [
   {
@@ -57,6 +58,10 @@ const routes = [
       {
         path: 'overflow',
         component: OverflowPage,
+      },
+      {
+        path: 'loader',
+        component: LoaderPage,
       },
     ],
   },

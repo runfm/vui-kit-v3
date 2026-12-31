@@ -244,6 +244,10 @@ onBeforeUnmount(() => {
   pointer-events: none;
 }
 
+[data-theme='dark'] .ui-single-value-selector__backdrop {
+  background-color: var(--color-grey-80);
+}
+
 .ui-single-value-selector__option {
   z-index: 1;
   flex: 0 0 auto;

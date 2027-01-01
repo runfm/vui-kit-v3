@@ -64,6 +64,10 @@ const links = [
     label: 'Swipe detection',
   },
   {
+    link: '/pinch-drag-detection',
+    label: 'Pinch & Drag detection',
+  },
+  {
     link: '/date-operations',
     label: 'Date operations',
   },

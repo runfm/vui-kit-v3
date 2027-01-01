@@ -8,6 +8,7 @@ import DateOperationsPage from '@/pages/date_operations/date_operations_page.vue
 import HintPage from '@/pages/hint/hint_page.vue';
 import MessagesPage from '@/pages/messages/messages_page.vue';
 import OverflowPage from '@/pages/overflow/overflow_page.vue';
+import PinchDragDetectionPage from '@/pages/pinch_drag_detection/pinch_drag_detection_page.vue';
 import SwipeDetectionPage from '@/pages/swipe_detection/swipe_detection_page.vue';
 import TextInputPage from '@/pages/text_input/text_input_page.vue';
 import SwitcherPage from '@/pages/switcher/switcher_page.vue';
@@ -52,6 +53,10 @@ const routes = [
       {
         path: 'swipe-detection',
         component: SwipeDetectionPage,
+      },
+      {
+        path: 'pinch-drag-detection',
+        component: PinchDragDetectionPage,
       },
       {
         path: 'date-operations',

@@ -1,39 +1,14 @@
 <template>
   <section class="layout--default">
-    <nav class="px-4 align-items-center surface sticky-top border-bottom flex">
-      <router-link to="/text-input">
-        <UiButton layout="ghost">Text input</UiButton>
-      </router-link>
-      <router-link to="/button">
-        <UiButton layout="ghost">Button</UiButton>
-      </router-link>
-      <router-link to="/switcher">
-        <UiButton layout="ghost">Switcher</UiButton>
-      </router-link>
-      <router-link to="/backdrop">
-        <UiButton layout="ghost">Backdrop</UiButton>
-      </router-link>
-      <router-link to="/hint">
-        <UiButton layout="ghost">Hint</UiButton>
-      </router-link>
-      <router-link to="/messages">
-        <UiButton layout="ghost">Messages</UiButton>
-      </router-link>
-      <router-link to="/context_menu">
-        <UiButton layout="ghost">Context menu</UiButton>
-      </router-link>
-      <router-link to="/date-operations">
-        <UiButton layout="ghost">Date operations</UiButton>
-      </router-link>
-      <router-link to="/tags">
-        <UiButton layout="ghost">Tags</UiButton>
-      </router-link>
-      <router-link to="/overflow">
-        <UiButton layout="ghost">Overflow</UiButton>
-      </router-link>
-      <router-link to="/loader">
-        <UiButton layout="ghost">Loader</UiButton>
-      </router-link>
+    <nav class="px-4 gap-4 align-items-center surface sticky-top border-bottom flex">
+      <UiOverflow :items="links" class="py-2">
+        <template #item="{ item: { link, label } }">
+          <router-link :to="link">
+            <UiButton layout="ghost">{{ label }}</UiButton>
+          </router-link>
+        </template>
+      </UiOverflow>
+
       <div class="grow-1"></div>
       <UiSwitch v-model="theme" left-value="dark" right-value="light">
         <template #left-value>
@@ -54,4 +29,55 @@
 import { useThemeStore } from '@/shared/store/use_theme.store';
 
 const { theme } = useThemeStore();
+
+const links = [
+  {
+    link: '/text-input',
+    label: 'Text input',
+  },
+  {
+    link: '/button',
+    label: 'Button',
+  },
+  {
+    link: '/switcher',
+    label: 'Switcher',
+  },
+  {
+    link: '/backdrop',
+    label: 'Backdrop',
+  },
+  {
+    link: '/hint',
+    label: 'Hint',
+  },
+  {
+    link: '/messages',
+    label: 'Messages',
+  },
+  {
+    link: '/context_menu',
+    label: 'Context menu',
+  },
+  {
+    link: '/date-operations',
+    label: 'Date operations',
+  },
+  {
+    link: '/tags',
+    label: 'Tags',
+  },
+  {
+    link: '/overflow',
+    label: 'Overflow',
+  },
+  {
+    link: '/loader',
+    label: 'Loader',
+  },
+  {
+    link: '/palette',
+    label: 'Palette',
+  },
+];
 </script>

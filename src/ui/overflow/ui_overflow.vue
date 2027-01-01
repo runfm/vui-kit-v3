@@ -1,7 +1,12 @@
 <template>
   <div ref="rootRef" class="ui-overflow position-relative">
     <div class="ui-overflow__visible flex align-items-center gap-2">
-      <span v-for="(item, index) in visibleItems" :key="index" class="ui-overflow__item">
+      <span
+        v-for="(item, index) in visibleItems"
+        :key="index"
+        class="ui-overflow__item"
+        @click="onItemClick"
+      >
         <slot name="item" :label="getLabel(item)" :item="item" :index="index">
           {{ getLabel(item) }}
         </slot>
@@ -32,11 +37,12 @@
       <li
         v-for="{ item, index } in hiddenItems"
         :key="index"
-        class="ui-overflow__list-item border-radius-inner px-3 py-2"
+        class="ui-overflow__list-item border-radius-inner"
         role="listitem"
+        @click="onItemClick(item)"
       >
         <slot name="item" :label="getLabel(item)" :item="item" :index="index">
-          {{ getLabel(item) }}
+          <span class="px-3 py-2">{{ getLabel(item) }}</span>
         </slot>
       </li>
     </ul>
@@ -64,6 +70,7 @@
 
 <script setup>
 defineOptions({ name: 'UiOverflow' });
+const emit = defineEmits(['item-click']);
 
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, useId, watch } from 'vue';
 
@@ -152,6 +159,11 @@ function handleDocumentKeydown(event) {
     triggerRef.value?.focus();
   }
 }
+
+const onItemClick = (item) => {
+  isOpen.value = false;
+  emit('item-click', item);
+};
 
 watch(
   () => props.items,

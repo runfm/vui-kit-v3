@@ -202,7 +202,7 @@ function getStackStyle(entry) {
 }
 
 [data-theme='dark'] .ui-toast__progress {
-  opacity: 0.09;
+  opacity: 0.06;
 }
 
 [data-theme='light'] .ui-toast__progress {

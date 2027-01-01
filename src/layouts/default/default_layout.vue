@@ -60,6 +60,10 @@ const links = [
     label: 'Context menu',
   },
   {
+    link: '/swipe-detection',
+    label: 'Swipe detection',
+  },
+  {
     link: '/date-operations',
     label: 'Date operations',
   },

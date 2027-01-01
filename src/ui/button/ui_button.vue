@@ -85,6 +85,6 @@ defineProps({
 
 .ui-button--ghost:hover:not(:disabled) {
   color: var(--color-accent);
-  background-color: var(--color-background);
+  background-color: transparent;
 }
 </style>

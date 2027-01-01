@@ -52,6 +52,7 @@ function handleChange(event) {
   align-items: center;
   gap: 0.5rem;
   cursor: pointer;
+  flex-shrink: 0;
 }
 
 .ui-switch {

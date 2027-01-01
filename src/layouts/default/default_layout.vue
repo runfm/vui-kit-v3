@@ -1,6 +1,6 @@
 <template>
   <section class="layout--default">
-    <nav class="px-4 gap-4 align-items-center surface sticky-top border-bottom flex">
+    <nav class="px-4 gap-4 align-items-center surface sticky-top z-10 border-bottom flex">
       <UiOverflow :items="links" class="py-2">
         <template #item="{ item: { link, label } }">
           <router-link :to="link">
